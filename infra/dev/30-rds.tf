@@ -46,8 +46,8 @@ module "rds" {
   storage_type            = "gp2"
   storage_encrypted       = false    # true
   db_name                 = "transactions"
-  db_username             = local.roboshop_secret_json.username
-  db_password             = local.roboshop_secret_json.password
+  db_username             = local.roboshop_secret_json.db_username
+  db_password             = local.roboshop_secret_json.db_password
   db_subnet_group_name    = local.db_subnet_group_name
   vpc_security_group_ids  = [module.rds_mysql_sg.sg_id]
 
