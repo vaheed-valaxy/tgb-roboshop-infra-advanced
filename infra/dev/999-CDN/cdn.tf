@@ -1,49 +1,6 @@
-# -------------------------------------------------- #
-# Cloudfront Trust Policy
-# -------------------------------------------------- #
-data "aws_iam_policy_document" "frontend_bucket" {
-
-  statement {
-    sid    = "AllowCloudFrontReadOnly"
-    effect = "Allow"
-
-    principals {
-      type        = "Service"
-      identifiers = ["cloudfront.amazonaws.com"]
-    }
-
-    actions = [
-      "s3:GetObject"
-    ]
-
-    resources = [
-      "${aws_s3_bucket.frontend.arn}/*"
-    ]
-
-    condition {
-      test     = "StringEquals"
-      variable = "AWS:SourceArn"
-
-      values = [
-        aws_cloudfront_distribution.frontend.arn
-      ]
-    }
-  }
-}
-
-# -------------------------------------------------- #
-# S3 Bucket Policy
-# -------------------------------------------------- #
-resource "aws_s3_bucket_policy" "frontend" {
-  bucket = aws_s3_bucket.frontend.id
-  policy = data.aws_iam_policy_document.frontend_bucket.json
-
-  depends_on = [ aws_s3_bucket_public_access_block.frontend ]
-}
-
-# -------------------------------------------------- #
+# ====================================================== #
 # OAC for the S3 origin
-# -------------------------------------------------- #
+# ====================================================== #
 resource "aws_cloudfront_origin_access_control" "frontend" {
   name                              = "roboshop-frontend-oac"
   description                       = "Access control for RoboShop frontend S3 bucket"
@@ -52,9 +9,9 @@ resource "aws_cloudfront_origin_access_control" "frontend" {
   signing_protocol                  = "sigv4"
 }
 
-# -------------------------------------------------- #
+# ====================================================== #
 # Create VPC Origin
-# -------------------------------------------------- #
+# ====================================================== #
 resource "aws_cloudfront_vpc_origin" "roboshop_alb" {
 
   vpc_origin_endpoint_config {
@@ -74,9 +31,9 @@ resource "aws_cloudfront_vpc_origin" "roboshop_alb" {
   }
 }
 
-# -------------------------------------------------- #
+# ====================================================== #
 # Get VPC Origin Security Group
-# -------------------------------------------------- #
+# ====================================================== #
 # This SG is created automatically when VPC-ORIGIN is created
   
 data "aws_security_group" "cloudfront_vpc_origin" {
@@ -93,9 +50,9 @@ data "aws_security_group" "cloudfront_vpc_origin" {
   depends_on = [ aws_cloudfront_vpc_origin.internal_alb ]
 }
   
-# ---------------------------------------------------------------------- #
+# ================================================================================ #
 # Allow CloudFront VPC Origin to access the internal ALB
-# ---------------------------------------------------------------------- #
+# ================================================================================ #
 resource "aws_vpc_security_group_ingress_rule" "cloudfront_to_alb" {
   description = "Allow CloudFront VPC Origin to access internal ALB"
   
@@ -108,9 +65,9 @@ resource "aws_vpc_security_group_ingress_rule" "cloudfront_to_alb" {
   to_port   = 80
 }
 
-# -------------------------------------------------- #
+# ====================================================== #
 # Create Cloudfront Distribution
-# -------------------------------------------------- #
+# ====================================================== #
 # Retrieve managed Policies
 data "aws_cloudfront_cache_policy" "caching_optimized" {
   name = "Managed-CachingOptimized"
