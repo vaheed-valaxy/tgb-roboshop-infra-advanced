@@ -16,7 +16,6 @@ output "database_subnet_ids"     { value = module.vpc.database_subnet_ids }
 # ---------------------------------------------------------------------
 # EKS outputs
 # ---------------------------------------------------------------------
-
 output "cluster_name" {
   description = "Name of the EKS cluster"
   value       = module.eks.cluster_name
