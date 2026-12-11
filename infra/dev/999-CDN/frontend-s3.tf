@@ -1,6 +1,6 @@
-# =============================== #
+# ====================================================== #
 # S3-MODULE Calling
-# =============================== #
+# ====================================================== #
 module "s3" {
   source = "git::https://github.com/vaheedgit26/Infra-1.0.git//modules/s3"      # Give the path to S3 MODULE accordingly
 
