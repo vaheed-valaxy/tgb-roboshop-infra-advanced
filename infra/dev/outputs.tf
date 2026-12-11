@@ -56,3 +56,11 @@ output "node_security_group_id" {
   description = "Custom Node Security Group"
   value       = module.eks.node_security_group_id
 }
+
+# ---------------------------------------------------------------------
+# ALB outputs
+# ---------------------------------------------------------------------
+output "alb_arn" {
+  description = "Application Load Balancer ARN"
+  value       = module.alb.alb_arn
+}
