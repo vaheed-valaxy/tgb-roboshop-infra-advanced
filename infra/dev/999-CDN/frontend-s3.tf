@@ -44,7 +44,7 @@ data "aws_iam_policy_document" "frontend_bucket" {
 # Attach Policy to frontend S3 Bucket
 # ====================================================== #
 resource "aws_s3_bucket_policy" "frontend" {
-  bucket = aws_s3_bucket.frontend.id
+  bucket = module.s3.bucket_id
   policy = data.aws_iam_policy_document.frontend_bucket.json
 
   depends_on = [module.s3]
