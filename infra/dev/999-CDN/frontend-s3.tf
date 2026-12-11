@@ -1,39 +1,13 @@
-resource "aws_s3_bucket" "frontend" {
-  bucket = var.frontend_bucket_name
+# S3-MODULE Calling
+module "s3" {
+  source = "git::https://github.com/vaheedgit26/Infra-1.0.git//modules/s3"      # Give the path to S3 MODULE accordingly
 
-  tags = {
-    Name        = "roboshop-frontend"
-    Environment = "dev"
-    ManagedBy   = "Terraform"
-  }
-}
+  s3_bucket_name = "roboshop-dev-frontend-789"               # local.s3_bucket_name 
+  purpose = "cdn-frontend"
 
-# Block public access
-resource "aws_s3_bucket_public_access_block" "frontend" {
-  bucket = aws_s3_bucket.frontend.id
+  project = var.project
+  env     = var.env
+  region  = var.region
 
-  block_public_acls       = true
-  block_public_policy     = true
-  ignore_public_acls      = true
-  restrict_public_buckets = true
-}
-
-# Enable versioning
-# resource "aws_s3_bucket_versioning" "frontend" {
-#   bucket = aws_s3_bucket.frontend.id
-
-#   versioning_configuration {
-#     status = "Enabled"
-#   }
-# }
-
-# Server-side encryption
-resource "aws_s3_bucket_server_side_encryption_configuration" "frontend" {
-  bucket = aws_s3_bucket.frontend.id
-
-  rule {
-    apply_server_side_encryption_by_default {
-      sse_algorithm = "AES256"
-    }
-  }
+  common_tags = local.common_tags
 }
