@@ -16,11 +16,11 @@ module "alb_sg" {
 # =========================================================================== #
 resource "aws_security_group_rule" "alb_to_eks_nodegroup" {
   description = "Allow ALB traffic to frontend microservice"
-  # for_each = local.microservices
+  for_each = local.microservices
 
   type                     = "ingress"
-  from_port                = 8080   # each.value.port
-  to_port                  = 8080   # each.value.port
+  from_port                = each.value.port    # 8080    
+  to_port                  = each.value.port    # 8080   
   protocol                 = "tcp"
 
   security_group_id        = module.eks.node_security_group_id
