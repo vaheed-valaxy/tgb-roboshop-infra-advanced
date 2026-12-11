@@ -10,4 +10,42 @@ locals {
     Terraform   = "True"
   }
 
+  roboshop_microservices = {
+    catalogue = {
+      tg_name       = "${local.resource_name}-catalogue-tg"
+      port          = 8080
+      health_path   = "/health"
+      path_patterns = ["/*"]
+      priority      = 100
+    }
+    cart = {
+      tg_name       = "${local.resource_name}-cart-tg"
+      port          = 8080
+      health_path   = "/health"
+      path_patterns = ["/*"]
+      priority      = 100
+    }
+    shipping = {
+      tg_name       = "${local.resource_name}-shipping-tg"
+      port          = 8080
+      health_path   = "/health"
+      path_patterns = ["/*"]
+      priority      = 100
+    }
+    payment = {
+      tg_name       = "${local.resource_name}-payment-tg"
+      port          = 8080
+      health_path   = "/health"
+      path_patterns = ["/*"]
+      priority      = 100
+    }
+    user = {
+      tg_name       = "${local.resource_name}-user-tg"
+      port          = 8080
+      health_path   = "/health"
+      path_patterns = ["/*"]
+      priority      = 100
+    }
+  }
+
 }
