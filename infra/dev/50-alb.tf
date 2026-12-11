@@ -12,28 +12,6 @@ module "alb_sg" {
 }
 
 # =========================================================================== #
-# Retrieve AWS-managed CloudFront prefix list
-# =========================================================================== #
-data "aws_ec2_managed_prefix_list" "cloudfront" {
-  name = "com.amazonaws.global.cloudfront.origin-facing"
-}
-
-# =========================================================================== #
-# Allow HTTP traffic from CloudFront prefix list to Internal ALB
-# =========================================================================== #
-resource "aws_security_group_rule" "cloudfront_to_alb" {
-  description = "Allow HTTP traffic from CloudFront origin-facing servers to ALB"
-
-  type              = "ingress"
-  from_port         = 80
-  to_port           = 80
-  protocol          = "tcp"
-
-  security_group_id = module.alb_sg.sg_id
-  prefix_list_ids = [data.aws_ec2_managed_prefix_list.cloudfront.id]
-}
-
-# =========================================================================== #
 # Allow ALB traffic to frontend microservice(nodegroup) in EKS (8080)
 # =========================================================================== #
 resource "aws_security_group_rule" "alb_to_eks_nodegroup" {
