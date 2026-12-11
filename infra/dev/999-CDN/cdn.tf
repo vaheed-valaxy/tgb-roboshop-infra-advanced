@@ -16,8 +16,7 @@ resource "aws_cloudfront_vpc_origin" "roboshop_internal_alb" {
 
   vpc_origin_endpoint_config {
     name = "${var.project}-${var.env}-internal-alb-origin"     # roboshop-dev-internal-alb-origin
-
-    arn = module.alb.alb_arn
+    arn = local.alb_arn
 
     http_port  = 80
     https_port = 443
@@ -44,7 +43,7 @@ data "aws_security_group" "cloudfront_vpc_origin" {
 
   filter {
     name   = "vpc-id"
-    values = [var.vpc_id]
+    values = [local.vpc_id]
   }
 
   depends_on = [aws_cloudfront_vpc_origin.roboshop_internal_alb]
