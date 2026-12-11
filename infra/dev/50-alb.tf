@@ -16,7 +16,7 @@ module "alb_sg" {
 # =========================================================================== #
 resource "aws_security_group_rule" "alb_to_eks_nodegroup" {
   description = "Allow ALB traffic to frontend microservice"
-  for_each = local.microservices
+  for_each = local.roboshop_microservices
 
   type                     = "ingress"
   from_port                = each.value.port    # 8080    
@@ -46,17 +46,7 @@ module "alb" {
   listener_mode = "http"    # https, http_to_https
   # acm_certificate_arn = var.acm_certificate_arn
 
-  # services = local.microservices
-
-  services = {
-    frontend = {
-      tg_name       = "${local.resource_name}-frontend-tg"
-      port          = 8080
-      health_path   = "/health"
-      path_patterns = ["/*"]
-      priority      = 100
-    }
-  }
+  services = local.roboshop_microservices
 
   project      = var.project
   env          = var.env
