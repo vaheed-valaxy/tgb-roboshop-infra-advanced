@@ -2,17 +2,17 @@
 # OAC for the S3 origin
 # ====================================================== #
 resource "aws_cloudfront_origin_access_control" "frontend" {
-  name                              = "roboshop-frontend-oac"
+  name                              = "${var.project}-${var.env}-frontend-oac"          # "roboshop-frontend-oac"
   description                       = "Access control for RoboShop frontend S3 bucket"
   origin_access_control_origin_type = "s3"
   signing_behavior                  = "always"
   signing_protocol                  = "sigv4"
 }
 
-# ====================================================== #
+# =================================================================== #
 # Create VPC Origin
-# ====================================================== #
-resource "aws_cloudfront_vpc_origin" "roboshop_alb" {
+# =================================================================== #
+resource "aws_cloudfront_vpc_origin" "roboshop_internal_alb" {
 
   vpc_origin_endpoint_config {
     name = "${var.project}-${var.env}-internal-alb-origin"     # roboshop-dev-internal-alb-origin
@@ -47,7 +47,7 @@ data "aws_security_group" "cloudfront_vpc_origin" {
     values = [var.vpc_id]
   }
 
-  depends_on = [ aws_cloudfront_vpc_origin.internal_alb ]
+  depends_on = [aws_cloudfront_vpc_origin.roboshop_internal_alb]
 }
   
 # ================================================================================ #
