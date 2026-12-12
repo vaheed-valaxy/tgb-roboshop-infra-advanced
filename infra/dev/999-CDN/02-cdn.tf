@@ -1,7 +1,7 @@
 # ====================================================== #
 # OAC for the S3 origin
 # ====================================================== #
-resource "aws_cloudfront_origin_access_control" "frontend" {
+resource "aws_cloudfront_origin_access_control" "frontend_oac" {
   name                              = "${var.project}-${var.env}-frontend-oac"          # "roboshop-frontend-oac"
   description                       = "Access control for RoboShop frontend S3 bucket"
   origin_access_control_origin_type = "s3"
@@ -35,7 +35,7 @@ resource "aws_cloudfront_vpc_origin" "roboshop_internal_alb_vpc_origin" {
 # ====================================================== #
 # This SG is created automatically by AWS when VPC-ORIGIN is created
   
-data "aws_security_group" "cloudfront_vpc_origin" {
+data "aws_security_group" "cloudfront_vpc_origin_sg" {
   filter {
     name   = "group-name"
     values = ["CloudFront-VPCOrigins-Service-SG"]
@@ -56,7 +56,7 @@ resource "aws_vpc_security_group_ingress_rule" "cloudfront_to_internal_alb" {
   description = "Allow CloudFront VPC Origin to access internal ALB"
   
   security_group_id = local.internal_alb_sg_id          
-  referenced_security_group_id = data.aws_security_group.cloudfront_vpc_origin.id
+  referenced_security_group_id = data.aws_security_group.cloudfront_vpc_origin_sg.id
 
   ip_protocol = "tcp"
 
@@ -96,7 +96,7 @@ resource "aws_cloudfront_distribution" "roboshop" {
     domain_name = module.s3.bucket_regional_domain_name
     origin_id   = "roboshop-s3-origin"
 
-    origin_access_control_id = aws_cloudfront_origin_access_control.frontend.id
+    origin_access_control_id = aws_cloudfront_origin_access_control.frontend_oac.id
   }
 
   # ==========================================
