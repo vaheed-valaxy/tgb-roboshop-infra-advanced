@@ -8,7 +8,7 @@ data "aws_eks_cluster_auth" "cluster" {
 # --------------------------------------------------------------------
 # Reference the Remote State from EKS Project
 # --------------------------------------------------------------------
-data "terraform_remote_state" "eks" {
+data "terraform_remote_state" "vpc_eks" {
   backend = "s3"
 
   config = {
