@@ -33,7 +33,7 @@ resource "aws_cloudfront_vpc_origin" "roboshop_internal_alb" {
 # ====================================================== #
 # Get VPC Origin Security Group
 # ====================================================== #
-# This SG is created automatically when VPC-ORIGIN is created
+# This SG is created automatically by AWS when VPC-ORIGIN is created
   
 data "aws_security_group" "cloudfront_vpc_origin" {
   filter {
