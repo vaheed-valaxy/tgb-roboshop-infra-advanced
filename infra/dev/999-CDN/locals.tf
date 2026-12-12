@@ -1,8 +1,9 @@
 locals {
 
   s3_bucket_name = "${var.project}-${var.env}-frontend-789"     # roboshop-dev-frontend-789
-  alb_arn = data.terraform_remote_state.eks.outputs.alb_arn
-  vpc_id = data.terraform_remote_state_eks.outputs.vpc_id
+  vpc_id = data.terraform_remote_state.vpc_eks.outputs.vpc_id
+  alb_arn = data.terraform_remote_state.vpc_eks.outputs.alb_arn
+  internal_alb_sg_id = data.terraform_remote_state.vpc_eks.outputs.alb_sg_id
 
   common_tags = {
     Project     = var.project
