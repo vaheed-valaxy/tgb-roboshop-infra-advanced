@@ -40,4 +40,46 @@ locals {
   
   # rds_vpc_security_group_ids = [module.eks.cluster_security_group_id, module.bastion_sg.sg_id]
 
+  roboshop_microservices = {
+    catalogue = {
+      tg_name       = "${local.resource_name}-catalogue-tg"
+      port          = 8080
+      health_path   = "/health"
+      path_patterns = ["/api/catalogue*"]                       # ["/api/catalogue", "/api/catalogue/*"]
+      priority      = 100
+    }
+
+    user = {
+      tg_name       = "${local.resource_name}-user-tg"
+      port          = 8080
+      health_path   = "/health"
+      path_patterns = ["/api/user*"]                            # ["/api/user*", "/api/user/*"]
+      priority      = 110
+    }
+
+    cart = {
+      tg_name       = "${local.resource_name}-cart-tg"
+      port          = 8080
+      health_path   = "/health"
+      path_patterns = ["/api/cart*"]                            # ["/api/cart", "/api/cart/*"]
+      priority      = 120
+    }
+
+    shipping = {
+      tg_name       = "${local.resource_name}-shipping-tg"
+      port          = 8080
+      health_path   = "/health"
+      path_patterns = ["/api/shipping*"]                       # ["/api/shipping", "/api/shipping/*"]
+      priority      = 130
+    }
+
+    payment = {
+      tg_name       = "${local.resource_name}-payment-tg"
+      port          = 8080
+      health_path   = "/health"
+      path_patterns = ["/api/payment*"]                        # ["/api/payment", "/api/payment/*"]
+      priority      = 140
+    }
+  }
+
 } # locals
