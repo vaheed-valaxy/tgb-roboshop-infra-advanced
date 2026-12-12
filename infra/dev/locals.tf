@@ -45,7 +45,7 @@ locals {
       tg_name       = "${local.resource_name}-catalogue-tg"
       port          = 8080
       health_path   = "/health"
-      path_patterns = ["/api/catalogue", "/api/catalogue/*"]                        # ["/api/catalogue*"]
+      path_patterns = ["/api/catalogue", "/api/catalogue/*"]                # ["/api/catalogue*"]
       priority      = 100
 
       url_rewrite = {
@@ -58,7 +58,7 @@ locals {
       tg_name       = "${local.resource_name}-user-tg"
       port          = 8080
       health_path   = "/health"
-      path_patterns = ["/api/user*", "/api/user/*"]                          # ["/api/user*"]   
+      path_patterns = ["/api/user", "/api/user/*"]                          # ["/api/user*"]   
       priority      = 110
 
       url_rewrite = {
