@@ -80,7 +80,10 @@ data "aws_cloudfront_origin_request_policy" "all_viewer" {
   name = "Managed-AllViewer"
 }
 
+
+# -------------------- 
 # Create Distribution
+# -------------------- 
 resource "aws_cloudfront_distribution" "roboshop" {
   enabled         = true
   is_ipv6_enabled = true
