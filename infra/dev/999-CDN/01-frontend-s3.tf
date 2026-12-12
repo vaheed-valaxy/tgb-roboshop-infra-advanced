@@ -29,7 +29,7 @@ data "aws_iam_policy_document" "frontend_bucket" {
     }
 
     actions = ["s3:GetObject"]
-    resources = ["${aws_s3_bucket.frontend.arn}/*"]
+    resources = ["${module.s3.bucket_arn}/*"]
       
     condition {
       test     = "StringEquals"
