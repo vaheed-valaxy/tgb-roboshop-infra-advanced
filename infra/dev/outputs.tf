@@ -63,3 +63,8 @@ output "alb_arn" {
   description = "Application Load Balancer ARN"
   value       = module.alb.alb_arn
 }
+
+output "alb_sg_id" {
+  description = "Application Load Balancer Security Group ID"
+  value       = module.alb_sg.sg_id
+}
