@@ -45,7 +45,7 @@ locals {
       tg_name       = "${local.resource_name}-catalogue-tg"
       port          = 8080
       health_path   = "/health"
-      path_patterns = ["/api/catalogue*"]                       # ["/api/catalogue", "/api/catalogue/*"]
+      path_patterns = ["/api/catalogue", "/api/catalogue/*"]                        # ["/api/catalogue*"]
       priority      = 100
 
       url_rewrite = {
@@ -58,7 +58,7 @@ locals {
       tg_name       = "${local.resource_name}-user-tg"
       port          = 8080
       health_path   = "/health"
-      path_patterns = ["/api/user*"]                            # ["/api/user*", "/api/user/*"]
+      path_patterns = ["/api/user*", "/api/user/*"]                          # ["/api/user*"]   
       priority      = 110
 
       url_rewrite = {
@@ -71,7 +71,7 @@ locals {
       tg_name       = "${local.resource_name}-cart-tg"
       port          = 8080
       health_path   = "/health"
-      path_patterns = ["/api/cart*"]                            # ["/api/cart", "/api/cart/*"]
+      path_patterns = ["/api/cart", "/api/cart/*"]                          # ["/api/cart*"]  
       priority      = 120
 
       url_rewrite = {
@@ -84,7 +84,7 @@ locals {
       tg_name       = "${local.resource_name}-shipping-tg"
       port          = 8080
       health_path   = "/health"
-      path_patterns = ["/api/shipping*"]                       # ["/api/shipping", "/api/shipping/*"]
+      path_patterns = ["/api/shipping", "/api/shipping/*"]                     # ["/api/shipping*"]  
       priority      = 130
 
       url_rewrite = {
@@ -97,7 +97,7 @@ locals {
       tg_name       = "${local.resource_name}-payment-tg"
       port          = 8080
       health_path   = "/health"
-      path_patterns = ["/api/payment*"]                        # ["/api/payment", "/api/payment/*"]
+      path_patterns = ["/api/payment", "/api/payment/*"]                      # ["/api/payment*"]  
       priority      = 140
 
       url_rewrite = {
