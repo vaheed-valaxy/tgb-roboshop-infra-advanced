@@ -47,6 +47,11 @@ locals {
       health_path   = "/health"
       path_patterns = ["/api/catalogue*"]                       # ["/api/catalogue", "/api/catalogue/*"]
       priority      = 100
+
+      url_rewrite = {
+        regex   = "^/api/catalogue/?(.*)$"
+        replace = "/$1"
+      }
     }
 
     user = {
@@ -55,6 +60,11 @@ locals {
       health_path   = "/health"
       path_patterns = ["/api/user*"]                            # ["/api/user*", "/api/user/*"]
       priority      = 110
+
+      url_rewrite = {
+        regex   = "^/api/user/?(.*)$"
+        replace = "/$1"
+      }
     }
 
     cart = {
@@ -63,6 +73,11 @@ locals {
       health_path   = "/health"
       path_patterns = ["/api/cart*"]                            # ["/api/cart", "/api/cart/*"]
       priority      = 120
+
+      url_rewrite = {
+        regex   = "^/api/cart/?(.*)$"
+        replace = "/$1"
+      }
     }
 
     shipping = {
@@ -71,6 +86,11 @@ locals {
       health_path   = "/health"
       path_patterns = ["/api/shipping*"]                       # ["/api/shipping", "/api/shipping/*"]
       priority      = 130
+
+      url_rewrite = {
+        regex   = "^/api/shipping/?(.*)$"
+        replace = "/$1"
+      }
     }
 
     payment = {
@@ -79,6 +99,11 @@ locals {
       health_path   = "/health"
       path_patterns = ["/api/payment*"]                        # ["/api/payment", "/api/payment/*"]
       priority      = 140
+
+      url_rewrite = {
+        regex   = "^/api/payment/?(.*)$"
+        replace = "/$1"
+      }
     }
   }
 
