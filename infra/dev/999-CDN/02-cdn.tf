@@ -12,7 +12,7 @@ resource "aws_cloudfront_origin_access_control" "frontend" {
 # =================================================================== #
 # Create VPC Origin
 # =================================================================== #
-resource "aws_cloudfront_vpc_origin" "roboshop_internal_alb" {
+resource "aws_cloudfront_vpc_origin" "roboshop_internal_alb_vpc_origin" {
 
   vpc_origin_endpoint_config {
     name = "${var.project}-${var.env}-internal-alb-origin"     # roboshop-dev-internal-alb-origin
@@ -46,7 +46,7 @@ data "aws_security_group" "cloudfront_vpc_origin" {
     values = [local.vpc_id]
   }
 
-  depends_on = [aws_cloudfront_vpc_origin.roboshop_internal_alb]
+  depends_on = [aws_cloudfront_vpc_origin.roboshop_internal_alb_vpc_origin]
 }
   
 # ================================================================================ #
@@ -82,7 +82,6 @@ data "aws_cloudfront_origin_request_policy" "all_viewer" {
 
 # Create Distribution
 resource "aws_cloudfront_distribution" "roboshop" {
-
   enabled         = true
   is_ipv6_enabled = true
 
@@ -94,7 +93,7 @@ resource "aws_cloudfront_distribution" "roboshop" {
   # ==========================================
 
   origin {
-    domain_name = aws_s3_bucket.frontend.bucket_regional_domain_name
+    domain_name = module.s3.bucket_regional_domain_name
     origin_id   = "roboshop-s3-origin"
 
     origin_access_control_id = aws_cloudfront_origin_access_control.frontend.id
@@ -105,11 +104,11 @@ resource "aws_cloudfront_distribution" "roboshop" {
   # ==========================================
 
   origin {
-    domain_name = module.alb.alb_dns_name
+    domain_name = local.alb_dns_name
     origin_id   = "roboshop-internal-alb-origin"
 
     vpc_origin_config {
-      vpc_origin_id = aws_cloudfront_vpc_origin.roboshop_alb.id
+      vpc_origin_id = aws_cloudfront_vpc_origin.roboshop_internal_alb_vpc_origin.id
 
       origin_read_timeout      = 60
       origin_keepalive_timeout = 5
@@ -144,6 +143,7 @@ resource "aws_cloudfront_distribution" "roboshop" {
     cached_methods = [ "GET", "HEAD" ]
       
     cache_policy_id = data.aws_cloudfront_cache_policy.caching_disabled.id
+    # For sending headers, query strings
     origin_request_policy_id = data.aws_cloudfront_origin_request_policy.all_viewer.id
 
     compress = true
