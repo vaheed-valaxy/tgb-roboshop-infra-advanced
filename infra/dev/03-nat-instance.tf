@@ -3,10 +3,10 @@ module "nat_instance" {
   source = "git::https://github.com/vaheedgit26/Infra-1.0.git//modules/nat-instance"
  
   vpc_id                                  = module.vpc.vpc_id
-  source_cidrs                            = module.vpc.vpc_cidr   # NAT allowing traffic from
-  ami_id                                  = var.ami_id            # "ami-0ddfba243cbee3768" 
-  public_key_name                         = var.public_key_name   # "us-east-1"
-  instance_type                           = "t3.micro"            # var.instance_type
+  source_cidrs                            = [module.vpc.vpc_cidr]   # NAT allowing traffic from
+  ami_id                                  = var.ami_id              # "ami-0ddfba243cbee3768" 
+  public_key_name                         = var.public_key_name     # "us-east-1"
+  instance_type                           = "t3.micro"              # var.instance_type
 
   public_subnet_ID_to_launch_nat_instance = module.vpc.public_subnet_ids[0]
   public_subnet_cidr                      = module.vpc.public_subnet_cidr       # for private instance sg purpose
